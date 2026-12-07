@@ -1,0 +1,57 @@
+app:
+  title: TechDocs CMS (dev)
+  baseUrl: http://localhost:3000
+
+organization:
+  name: TechDocs CMS Dev
+
+backend:
+  baseUrl: http://localhost:7007
+  listen:
+    port: 7007
+  csp:
+    connect-src: ["'self'", 'http:', 'https:']
+  cors:
+    origin: http://localhost:3000
+    methods: [GET, HEAD, PATCH, POST, PUT, DELETE]
+    credentials: true
+  database:
+    client: better-sqlite3
+    connection: ':memory:'
+
+# Add your GitHub or GitLab host and a read-only token in
+# app-config.local.yaml (see app-config.local.example.yaml). The CMS uses
+# this token only for background reads; every write uses the signed-in
+# user's own GitHub or GitLab token.
+integrations: {}
+
+techdocs:
+  builder: 'local'
+  generator:
+    runIn: 'docker' # or 'local' if mkdocs + techdocs-core are installed
+  publisher:
+    type: 'local'
+
+auth:
+  environment: development
+  providers:
+    guest: {}
+
+# Settings for the TechDocs CMS plugin. Every key is optional.
+techdocsCms:
+  submission:
+    strategy: auto # auto | fork | branch
+  inflight:
+    hideDraftsAfterDays: 30
+
+catalog:
+  rules:
+    - allow: [Component, System, API, Resource, Location, User, Group]
+  locations:
+    - type: file
+      target: ../../examples/entities.yaml
+    - type: file
+      target: ../../examples/org.yaml
+
+permission:
+  enabled: true

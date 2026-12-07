@@ -1,0 +1,36 @@
+# Copy to app-config.local.yaml (git-ignored) and fill in the values.
+# This sets up the TechDocs CMS against github.com.
+
+integrations:
+  github:
+    - host: github.com
+      # A personal access token used only for background reads (docs content
+      # and the list of open pull requests). Read-only access to the docs
+      # repo is enough; a fine-grained token with "Contents: read" and
+      # "Pull requests: read" works. Without it, public repos still work but
+      # GitHub limits you to 60 requests an hour.
+      token: ${GITHUB_TOKEN}
+
+auth:
+  providers:
+    # Saving uses your own GitHub account. Create an OAuth App at
+    # https://github.com/settings/developers with:
+    #   Homepage URL:               http://localhost:3000
+    #   Authorization callback URL: http://localhost:7007/api/auth/github/handler/frame
+    github:
+      development:
+        clientId: ${AUTH_GITHUB_CLIENT_ID}
+        clientSecret: ${AUTH_GITHUB_CLIENT_SECRET}
+
+catalog:
+  # This list replaces the one in app-config.yaml, so the examples are
+  # repeated here.
+  locations:
+    - type: file
+      target: ../../examples/entities.yaml
+    - type: file
+      target: ../../examples/org.yaml
+    # A repo with a mkdocs.yml and a catalog-info.yaml whose entity has
+    # `backstage.io/techdocs-ref: dir:.` See the workspace README.
+    - type: url
+      target: https://github.com/<you>/<docs-repo>/blob/main/catalog-info.yaml

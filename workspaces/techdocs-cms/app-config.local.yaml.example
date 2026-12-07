@@ -1,0 +1,36 @@
+# Copy to app-config.local.yaml (git-ignored) and fill in to try real saves.
+
+integrations:
+  gitlab:
+    - host: gitlab.example.com
+      apiBaseUrl: https://gitlab.example.com/api/v4
+      # read_api is enough: used only for background MR indexing.
+      token: ${GITLAB_TOKEN}
+
+auth:
+  providers:
+    gitlab:
+      development:
+        clientId: ${AUTH_GITLAB_CLIENT_ID}
+        clientSecret: ${AUTH_GITLAB_CLIENT_SECRET}
+        audience: https://gitlab.example.com
+        # The CMS asks for the `api` scope the first time a user saves.
+        signIn:
+          resolvers:
+            - resolver: usernameMatchingUserEntityName
+
+events:
+  http:
+    topics:
+      - gitlab
+  modules:
+    gitlab:
+      # Must match the "Secret token" of your GitLab group or system webhook,
+      # pointed at http(s)://<backstage>/api/events/http/gitlab
+      webhookSecret: ${GITLAB_WEBHOOK_SECRET}
+
+catalog:
+  locations:
+    # Register a real GitLab-hosted component with a techdocs-ref to try saving.
+    - type: url
+      target: https://gitlab.example.com/group/project/-/blob/main/catalog-info.yaml

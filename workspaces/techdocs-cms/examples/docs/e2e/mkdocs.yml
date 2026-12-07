@@ -1,0 +1,8 @@
+site_name: E2E Test Docs
+nav:
+  - Home: index.md
+  - Guide: guide.md
+plugins:
+  - techdocs-core
+markdown_extensions:
+  - admonition

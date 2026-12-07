@@ -1,0 +1,63 @@
+# Fixture entities for the dev harness. Each points at a local docs site under
+# examples/docs. The dev backend saves local sources to sandbox git repos (see
+# "Try saving locally" in the README).
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments-service
+  description: Docs fixture using literate-nav (SUMMARY.md)
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs/literate-nav
+spec:
+  type: service
+  lifecycle: experimental
+  owner: guests
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: orders-api
+  description: Docs fixture using the mkdocs.yml nav
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs/mkdocs-nav
+spec:
+  type: service
+  lifecycle: experimental
+  owner: guests
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: inventory-worker
+  description: Docs fixture with no nav (alphabetical)
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs/implicit
+spec:
+  type: service
+  lifecycle: experimental
+  owner: guests
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: shipping-portal
+  description: Docs fixture using awesome-pages (nav read-only in the CMS)
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs/awesome-pages
+spec:
+  type: service
+  lifecycle: experimental
+  owner: guests
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: e2e-test-docs
+  description: Docs fixture used by the end-to-end tests (yarn test:e2e)
+  annotations:
+    backstage.io/techdocs-ref: dir:./docs/e2e
+spec:
+  type: documentation
+  lifecycle: experimental
+  owner: guests

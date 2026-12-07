@@ -1,0 +1,4 @@
+site_name: Shipping Portal
+plugins:
+  - techdocs-core
+  - awesome-pages
